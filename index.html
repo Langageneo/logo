@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Logo SVG pulsant + Particules</title>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.9.1/tsparticles.min.js"></script>
+  <style>
+    html,body { height:100%; margin:0; background:#0b0b0f; font-family:Inter,system-ui; overflow:hidden; }
+    .stage {
+      position:relative;
+      width:100%;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+    }
+    #tsparticles { position:absolute; inset:0; z-index:0; }
+    .logo-wrap {
+      position:relative;
+      z-index:5;
+      width:220px;
+      height:220px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      pointer-events:none;
+      animation: float 6s ease-in-out infinite;
+    }
+    .logo-img { width:100%; height:100%; display:block; }
+    
+    #neoLogo {
+      filter: drop-shadow(0 0 20px rgba(255,204,0,0.6));
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-15px) rotate(1deg); }
+      50% { transform: translateY(-10px) rotate(0deg); }
+      75% { transform: translateY(-20px) rotate(-1deg); }
+    }
+    
+    @keyframes glow {
+      from { filter: drop-shadow(0 0 20px rgba(255,204,0,0.6)); }
+      to { filter: drop-shadow(0 0 40px rgba(255,106,0,0.9)); }
+    }
+    
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div id="tsparticles"></div>
+
+    <div class="logo-wrap" aria-hidden="false" role="img" aria-label="Logo Neo KPAKPA">
+      <svg id="neoLogo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0%" stop-color="#ffcc00">
+              <animate attributeName="stop-color" values="#ffcc00;#ff6a00;#ffcc00" dur="3s" repeatCount="indefinite"/>
+            </stop>
+            <stop offset="100%" stop-color="#ff6a00">
+              <animate attributeName="stop-color" values="#ff6a00;#ffcc00;#ff6a00" dur="3s" repeatCount="indefinite"/>
+            </stop>
+          </linearGradient>
+          
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Cercles d'arrière-plan animés -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="url(#g1)" stroke-width="2" opacity="0.3">
+          <animate attributeName="r" values="70;80;70" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.3;0.1;0.3" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        
+        <circle cx="100" cy="100" r="75" fill="none" stroke="#ff6a00" stroke-width="1" opacity="0.2">
+          <animate attributeName="r" values="75;85;75" dur="2.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.2;0;0.2" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Cercle principal avec pulsation -->
+        <circle cx="100" cy="100" r="60" fill="url(#g1)" filter="url(#glow)">
+          <animate attributeName="r" values="60;64;60" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+        
+        <!-- Texte avec animation -->
+        <text x="100" y="108" text-anchor="middle" font-size="28" font-family="Verdana" fill="#0b0b0f" font-weight="700">
+          <tspan>Neo</tspan>
+          <animate attributeName="opacity" values="1;0.7;1" dur="2s" repeatCount="indefinite"/>
+        </text>
+        
+        <!-- Particules orbitales -->
+        <g>
+          <circle cx="40" cy="100" r="3" fill="#ffcc00" opacity="0.8">
+            <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="8s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="160" cy="100" r="3" fill="#ff6a00" opacity="0.8">
+            <animateTransform attributeName="transform" type="rotate" from="180 100 100" to="540 100 100" dur="8s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="100" cy="40" r="2" fill="#ffffff" opacity="0.6">
+            <animateTransform attributeName="transform" type="rotate" from="90 100 100" to="450 100 100" dur="6s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    tsParticles.load("tsparticles", {
+      fpsLimit: 60,
+      background: { color: "transparent" },
+      particles: {
+        number: { value: 60, density: { enable: true, area: 800 } },
+        color: { value: ["#ffcc00", "#ffffff", "#ff6a00"] },
+        shape: { type: ["circle", "triangle"] },
+        opacity: { 
+          value: 0.85, 
+          random: { enable: true, minimumValue: 0.2 },
+          animation: { enable: true, speed: 0.5, minimumValue: 0.1 }
+        },
+        size: { 
+          value: { min: 1, max: 5 },
+          animation: { enable: true, speed: 2, minimumValue: 0.5 }
+        },
+        move: { 
+          enable: true, 
+          speed: 2, 
+          direction: "none", 
+          outModes: { default: "bounce" },
+          attract: { enable: true, rotate: { x: 600, y: 1200 } }
+        },
+        links: { 
+          enable: true, 
+          distance: 150, 
+          color: "#ffffff", 
+          opacity: 0.15, 
+          width: 1,
+          triangles: { enable: true, opacity: 0.05 }
+        },
+        rotate: {
+          value: 0,
+          random: true,
+          animation: { enable: true, speed: 5 }
+        }
+      },
+      interactivity: {
+        detectsOn: "canvas",
+        events: {
+          onHover: { enable: true, mode: ["grab", "bubble"] },
+          onClick: { enable: true, mode: "push" },
+          resize: true
+        },
+        modes: {
+          grab: { distance: 200, links: { opacity: 0.5, color: "#ffcc00" } },
+          bubble: { distance: 250, size: 8, duration: 2, opacity: 0.8 },
+          push: { quantity: 6 }
+        }
+      },
+      detectRetina: true
+    });
+  </script>
+</body>
+</html>
